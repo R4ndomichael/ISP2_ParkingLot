@@ -6,12 +6,10 @@
     <persistence-unit name="default"
                       transaction-type="JTA">
 
-        <jta-data-source>
-            jdbc/ParkingLotResource
-        </jta-data-source>
+        <jta-data-source>jdbc/ParkingLotResource</jta-data-source>
 
         <properties>
-            <property name="jakarta.persistance.schema-generation.database.action" value="create-or-extend-tables" />
+            <property name="jakarta.persistence.schema-generation.database.action" value="create-or-extend-tables" />
         </properties>
 
     </persistence-unit>
