@@ -7,32 +7,47 @@
 
   <h1> Cars! </h1>
 
-  <div class="container text-center">
+  <form method="POST" action="${pageContext.request.contextPath}/Cars">
 
+    <a href="${pageContext.request.contextPath}/AddCar" class="btn btn-primary btn-lg" type="submit"> Add car </a>
 
-    <c:forEach var="car" items="${car}">
+    <button class="btn btn-danger" type="submit"> Delete cars </button>
 
-      <div class="row">
-        <div class="col">
-          ${car.licensePlate}
+    <div class="container text-center">
+
+      <c:forEach var="car" items="${car}">
+
+        <div class="row">
+
+          <div class="col">
+            <input type="checkbox" name="car_ids" value="${car.id}" />
+          </div>
+
+          <div class="col">
+            ${car.licensePlate}
+          </div>
+
+          <div class="col">
+            ${car.parkingSpot}
+          </div>
+
+          <div class="col">
+            ${car.ownerName}
+          </div>
+
+          <div class="col">
+            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+          </div>
         </div>
 
-        <div class="col">
-          ${car.parkingSpot}
-        </div>
-
-        <div class="col">
-          ${car.ownerName}
-        </div>
-      </div>
-
-    </c:forEach>
+      </c:forEach>
 
 
-    <br>
-    <br>
-    <h3> Free parking spots: ${numberOfFreeParkingSpots}</h3>
+      <br>
+      <br>
+      <h3> Free parking spots: ${numberOfFreeParkingSpots}</h3>
 
-  </div>
+    </div>
+  </form>
 
 </t:pageTemplate>

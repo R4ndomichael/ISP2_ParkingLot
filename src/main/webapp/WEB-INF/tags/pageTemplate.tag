@@ -25,6 +25,8 @@
             <p>&copy; 2017–2025 Car Company, Inc.</p>
         </footer>
 
+        <script src="${pageContext.request.contextPath}/scripts/form-validation.js"></script>
+
     </body>
 
 </html>
