@@ -7,6 +7,11 @@
 
     <h1> Users: </h1>
 
+    <!-- ADD -->
+    <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+        <a href="${pageContext.request.contextPath}/AddUser" class="btn btn-primary btn-lg" type="submit"> Add user </a>
+    </c:if>
+
     <div class="container text-center">
 
         <c:forEach var="user" items="${user}">

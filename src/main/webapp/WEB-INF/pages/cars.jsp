@@ -9,9 +9,17 @@
 
   <form method="POST" action="${pageContext.request.contextPath}/Cars">
 
-    <a href="${pageContext.request.contextPath}/AddCar" class="btn btn-primary btn-lg" type="submit"> Add car </a>
+    <!-- ADD -->
+    <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+      <a href="${pageContext.request.contextPath}/AddCar" class="btn btn-primary btn-lg" type="submit"> Add car </a>
+    </c:if>
 
-    <button class="btn btn-danger" type="submit"> Delete cars </button>
+    <!-- DELETE -->
+    <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+      <button class="btn btn-danger" type="submit"> Delete cars </button>
+    </c:if>
+
+
 
     <div class="container text-center">
 
@@ -19,8 +27,13 @@
 
         <div class="row">
 
+          <!-- DELETE selector -->
           <div class="col">
-            <input type="checkbox" name="car_ids" value="${car.id}" />
+
+            <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+              <input type="checkbox" name="car_ids" value="${car.id}" />
+            </c:if>
+
           </div>
 
           <div class="col">
@@ -35,8 +48,13 @@
             ${car.ownerName}
           </div>
 
+          <!-- EDIT -->
           <div class="col">
-            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+
+            <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+              <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+            </c:if>
+
           </div>
         </div>
 

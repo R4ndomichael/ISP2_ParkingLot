@@ -59,5 +59,9 @@ public class User {
         return password;
     }
 
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
     //TODO [Reverse Engineering] generate columns from DB
 }
