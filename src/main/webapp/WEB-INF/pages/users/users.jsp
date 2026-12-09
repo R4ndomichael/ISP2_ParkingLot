@@ -15,7 +15,7 @@
         </c:if>
 
         <!-- INVOICE -->
-        <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+        <c:if test="${pageContext.request.isUserInRole('INVOICING')}">
             <button class="btn btn-secondary btn-lg" type="submit" name="invoice"> Invoice </button>
         </c:if>
 
@@ -26,7 +26,7 @@
                 <div class="row">
 
                     <div class="col">
-                        <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+                        <c:if test="${pageContext.request.isUserInRole('INVOICING')}">
                             <input type="checkbox" name="user_ids" value="${user.id}" />
                         </c:if>
                     </div>
@@ -38,6 +38,13 @@
                     <div class="col">
                             ${user.email}
                     </div>
+
+                    <!-- EDIT -->
+                    <div class="col">
+                        <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+                            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditUser?id=${user.id}">Edit user</a>
+                        </c:if>
+                    </div>
                 </div>
 
             </c:forEach>
@@ -46,7 +53,7 @@
 
     </form>
 
-    <c:if test="${not empty invoices}">
+    <c:if test="${pageContext.request.isUserInRole('INVOICING') and not empty invoices}">
 
         <h2> Invoices </h2>
 

@@ -5,7 +5,6 @@ import com.parking.parkinglot.common.CarPhotoDto;
 import com.parking.parkinglot.entities.Car;
 import com.parking.parkinglot.entities.CarPhoto;
 import com.parking.parkinglot.entities.User;
-import com.parking.parkinglot.servlets.Cars;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -54,6 +53,22 @@ public class CarsBean {
             List<Car> cars = typedQuery.getResultList();
 
             return copyCarsToDto(cars);
+        }
+        catch (Exception e){
+            throw new EJBException(e);
+        }
+
+    }
+
+    public int getFreeParkingSpots(){
+
+        try {
+            LOG.info("findAllCars");
+
+            TypedQuery<Car> typedQuery = entityManager.createQuery("SELECT c FROM Car c", Car.class);
+            List<Car> cars = typedQuery.getResultList();
+
+            return cars.size();
         }
         catch (Exception e){
             throw new EJBException(e);
